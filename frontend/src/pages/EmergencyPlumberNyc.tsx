@@ -171,7 +171,7 @@ export default function EmergencyPlumberNyc() {
 
               <Reveal delay={80}>
                 <h1 className="mt-6 font-display font-extrabold text-white leading-[1.05] text-[38px] sm:text-[50px] lg:text-[58px]">
-                  24-Hour Emergency Plumber in NYC.
+                  24-Hour Emergency Plumber in NYC.{" "}
                   <br className="hidden sm:block" />
                   <span className="text-amber-soft">At your door fast</span> — day or night.
                 </h1>

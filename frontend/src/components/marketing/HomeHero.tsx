@@ -37,7 +37,7 @@ export function HomeHero() {
 
           <Reveal delay={80}>
             <h1 className="mt-6 font-display font-extrabold text-white leading-[1.05] text-[38px] sm:text-[50px] lg:text-[58px]">
-              NYC's Licensed Master Plumber.
+              NYC's Licensed Master Plumber.{" "}
               <br className="hidden sm:block" />
               <span className="text-amber-soft">Same-day repairs,</span> upfront flat-rate pricing.
             </h1>

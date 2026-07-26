@@ -12,23 +12,19 @@ import { ServiceHero } from "@/components/marketing/ServiceHero";
 import { ServicePricing } from "@/components/marketing/ServicePricing";
 import { TrustBand } from "@/components/marketing/TrustBand";
 import { RevealObserver } from "@/components/ui/RevealObserver";
-import { BIZ } from "@/lib/biz";
 import { faqFor, SERVICE_DETAILS } from "@/lib/data";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
   const svc = SERVICE_DETAILS.find((s) => s.slug === slug);
 
+  // Head tags (title, description, canonical, OG, Service + FAQ + breadcrumb
+  // JSON-LD) for every /services/:slug route live in src/lib/seo.ts and are
+  // applied by <SeoManager /> in App.tsx — and written into the prerendered
+  // HTML by scripts/prerender.mjs. Only scroll restoration remains here.
   useEffect(() => {
     if (!svc) return;
     window.scrollTo(0, 0);
-    document.title = `${svc.title} — Glenn's Plumbing NYC`;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute(
-        "content",
-        `${svc.lead} ${svc.price.value} — ${svc.price.note}. Call 24/7: ${BIZ.phone}.`
-      );
   }, [svc]);
 
   if (!svc) return <Navigate to="/" replace />;

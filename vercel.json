@@ -6,8 +6,60 @@
       "framework": "vite",
       "rewrites": [
         {
-          "source": "/((?!robots\\.txt|sitemap\\.xml|llms\\.txt|assets/|images/).*)",
+          "source": "/",
           "destination": "/index.html"
+        },
+        {
+          "source": "/pricing",
+          "destination": "/pricing/index.html"
+        },
+        {
+          "source": "/services/plumbing-repair",
+          "destination": "/services/plumbing-repair/index.html"
+        },
+        {
+          "source": "/services/pipe-leak-sump-pump",
+          "destination": "/services/pipe-leak-sump-pump/index.html"
+        },
+        {
+          "source": "/services/drain-cleaning",
+          "destination": "/services/drain-cleaning/index.html"
+        },
+        {
+          "source": "/services/water-heater-installation",
+          "destination": "/services/water-heater-installation/index.html"
+        },
+        {
+          "source": "/services/heating-hvac",
+          "destination": "/services/heating-hvac/index.html"
+        },
+        {
+          "source": "/services/boiler-maintenance",
+          "destination": "/services/boiler-maintenance/index.html"
+        },
+        {
+          "source": "/24-hour-plumber-nyc",
+          "destination": "/24-hour-plumber-nyc/index.html"
+        },
+        {
+          "source": "/emergency-plumber-brooklyn",
+          "destination": "/emergency-plumber-brooklyn/index.html"
+        },
+        {
+          "source": "/privacy",
+          "destination": "/privacy/index.html"
+        },
+        {
+          "source": "/terms",
+          "destination": "/terms/index.html"
+        },
+        {
+          "source": "/admin",
+          "destination": "/admin/index.html"
+        },
+        {
+          "source": "/((?!robots\\.txt|sitemap\\.xml|llms\\.txt|404\\.html|index\\.html|favicon|icon-|apple-touch-icon|assets/|images/).*)",
+          "destination": "/404.html"
         }
       ]
     },
@@ -18,30 +70,63 @@
     }
   },
   "rewrites": [
-    { "source": "/api(/.*)?", "destination": { "service": "backend" } },
-    { "source": "/health", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
+    {
+      "source": "/api(/.*)?",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/health",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        }
       ]
     }
   ]

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { BookForm } from "@/components/forms/BookForm";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,11 +8,8 @@ import { PricingIntro } from "@/components/pricing/PricingIntro";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { SECTIONS } from "@/lib/data";
 
+// Head tags for this route live in src/lib/seo.ts (see <SeoManager /> in App.tsx).
 export default function Pricing() {
-  useEffect(() => {
-    document.title = "Plumber Prices NYC — Upfront Flat-Rate Pricing | Glenn's Plumbing";
-  }, []);
-
   return (
     <>
       <RevealObserver />

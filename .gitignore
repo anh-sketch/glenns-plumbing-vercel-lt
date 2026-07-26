@@ -5,6 +5,8 @@ node_modules/
 dist/
 frontend/dist/
 backend/dist/
+# SSR bundle + HTML template snapshot used by the prerenderer (generated)
+frontend/.ssr-build/
 
 # Secrets — KHÔNG commit
 .env

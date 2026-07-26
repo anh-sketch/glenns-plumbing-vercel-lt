@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { BookForm } from "@/components/forms/BookForm";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -10,11 +9,10 @@ import { Services } from "@/components/marketing/Services";
 import { Why } from "@/components/marketing/Why";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 
+// Title, description, canonical, Open Graph and JSON-LD for this route live in
+// src/lib/seo.ts and are applied by <SeoManager /> (App.tsx) at runtime and by
+// scripts/prerender.mjs at build time. Pages no longer set document.title.
 export default function Home() {
-  useEffect(() => {
-    document.title = "Glenn's Plumbing — Licensed Master Plumber in NYC · Same-Day Repairs";
-  }, []);
-
   return (
     <>
       <RevealObserver />

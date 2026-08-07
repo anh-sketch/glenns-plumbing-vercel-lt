@@ -42,12 +42,22 @@
     />
     <!--/app-head-->
 
+    <!-- Icons are generated from public/brand/mark-*.svg by
+         scripts/generate-icons.mjs. These tags sit outside the app-head
+         markers deliberately: they are identical on every route, so the
+         prerenderer has no reason to re-emit them per page.
+         /icon.png is the raster Google is most likely to take — 192 = 48x4,
+         matching its multiple-of-48 guidance — and it carries the plain shield
+         rather than the monogram, because Google shrinks it to 16px itself. -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#022845" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- --color-navy in src/index.css. The previous value, #022845, matched no
+         design token anywhere in the app. -->
+    <meta name="theme-color" content="#1e3a5f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
     <link

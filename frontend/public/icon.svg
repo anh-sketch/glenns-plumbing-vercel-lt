@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Glenn's Plumbing">
+  <!-- Glenn's mark at 16px: shield silhouette, no monogram.
+       At 16px the G has about 7px to live in and collapses into a dark donut
+       that also eats the shield's white mass, so both readings are lost -
+       rendered and compared before this was drawn. The bare silhouette stays
+       clean and is still unmistakably a badge. The G returns at 32px, where
+       it is legible. -->
+  <rect width="16" height="16" fill="#1E3A5F"/>
+  <path d="M2.3579999999999997 2.9000000000000004Q8 0.37 13.642 2.9000000000000004L13.642 8.75C13.642 11.94 11.16 13.79 8 14.6C4.84 13.79 2.3579999999999997 11.94 2.3579999999999997 8.75Z" fill="#FFFFFF"/>
+</svg>

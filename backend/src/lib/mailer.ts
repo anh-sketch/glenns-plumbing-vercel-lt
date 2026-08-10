@@ -152,7 +152,7 @@ function footerBlock(metaHtml: string): string {
                   <td align="center">
                     <div style="font-family:'Sora','Manrope',Helvetica,Arial,sans-serif; font-weight:700; font-size:14px; color:#1E3A5F; letter-spacing:-0.1px;">Glenn's Plumbing NYC</div>
                     <div style="font-size:12.5px; color:#64748B; line-height:1.7; margin-top:7px;">
-                      Licensed &amp; Insured · Serving all five boroughs<br>
+                      Licensed &amp; Insured · Serving Manhattan, Queens, the Bronx &amp; Brooklyn<br>
                       Mon–Sat, 7am–8pm · Emergency service available
                     </div>
                     <div style="font-size:11.5px; color:#94A3B8; margin-top:16px;">

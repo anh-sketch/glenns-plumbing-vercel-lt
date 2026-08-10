@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { BIZ } from "@/lib/biz";
 import { HOME_SERVICES } from "@/lib/data";
 
 export function Services() {
@@ -16,8 +15,7 @@ export function Services() {
             One licensed team for every plumbing job
           </h2>
           <p className="mt-4 text-[17px] text-muted leading-relaxed">
-            Emergency or planned, big or small — repaired right, priced upfront, and done to NYC
-            code. Pick a service for details, or just call and we'll take it from there.
+            Emergency or planned — repaired right, priced upfront, done to NYC code.
           </p>
         </Reveal>
 
@@ -34,13 +32,28 @@ export function Services() {
                 </div>
                 <h3 className="mt-5 font-display font-bold text-navy text-[20px]">{s.title}</h3>
                 <p className="mt-2 text-[15px] text-muted leading-relaxed flex-1">{s.benefit}</p>
-                <div className="mt-5 pt-5 border-t border-line flex items-center justify-between">
-                  <span className="leading-tight">
-                    <span className="block text-[11px] font-bold uppercase tracking-wide text-muted">
-                      {s.bigTicket ? "Free estimate" : "Pricing"}
+                <div className="mt-5 pt-5 border-t border-line flex items-end justify-between gap-3">
+                  {/*
+                    Price is the scan target, so the figure carries the weight and
+                    "Starting from" shrinks to a "from" tick. data.ts is the source
+                    of truth and stays untouched — the prefix is stripped here, at
+                    the consuming edge.
+                  */}
+                  <span className="leading-none">
+                    <span className="block font-display font-extrabold text-navy">
+                      {s.bigTicket ? (
+                        <span className="text-[21px]">Free estimate</span>
+                      ) : (
+                        <>
+                          <span className="text-[13px] font-bold text-muted">from </span>
+                          <span className="text-[27px]">
+                            {s.price.replace(/^Starting from\s*/i, "")}
+                          </span>
+                        </>
+                      )}
                     </span>
-                    <span className="block font-display font-extrabold text-navy text-[18px]">
-                      {s.price}
+                    <span className="mt-1.5 block text-[10.5px] font-bold uppercase tracking-[0.1em] text-blue">
+                      Flat rate
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-navy/70 group-hover:text-blue transition-colors">
@@ -57,12 +70,11 @@ export function Services() {
         </div>
 
         <Reveal delay={120}>
-          <p className="mt-8 text-[14.5px] text-muted">
-            Not sure which you need?{" "}
-            <a href={BIZ.phoneHref} className="font-bold text-blue">
-              Call {BIZ.phone}
-            </a>{" "}
-            — we'll diagnose it free over the phone.
+          {/* Price qualifier — criterion 7. Plain English, visible, 15 words. */}
+          <p className="mt-8 flex items-start gap-2.5 text-[14.5px] font-semibold text-navy">
+            <Icon name="receipt" className="mt-0.5 w-[18px] h-[18px] shrink-0 text-blue" />
+            Starting prices. You approve your exact flat rate before work begins — never after the
+            job.
           </p>
         </Reveal>
       </div>

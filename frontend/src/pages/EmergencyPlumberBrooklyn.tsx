@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { BIZ } from "@/lib/biz";
 import { FORM_SELECT, HOME_SERVICES } from "@/lib/data";
-import { getPageSeo } from "@/lib/seo";
+import { BUSINESS_ID, getPageSeo } from "@/lib/seo";
 import { track, trackCtaClick } from "@/lib/track";
 
 // Analytics slug for this borough spoke page (hub: /24-hour-plumber-nyc).
@@ -64,7 +64,8 @@ const FAQ_ITEMS = [
   },
 ];
 
-// References the site-wide Plumber node from index.html instead of redefining it.
+// References the site-wide Plumber node by BUSINESS_ID (src/lib/seo.ts, emitted
+// into the gp-jsonld @graph on every route) instead of redefining it.
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -75,14 +76,14 @@ const JSON_LD = {
       name: "Emergency Plumber Brooklyn — 24/7 Same-Day Service",
       description: META_DESCRIPTION,
       inLanguage: "en-US",
-      about: { "@id": "https://glennph.com/#business" },
+      about: { "@id": BUSINESS_ID },
     },
     {
       "@type": ["Service", "EmergencyService"],
       "@id": `${PAGE_URL}#service`,
       name: "Emergency Plumbing in Brooklyn",
       serviceType: "Emergency plumber",
-      provider: { "@id": "https://glennph.com/#business" },
+      provider: { "@id": BUSINESS_ID },
       areaServed: { "@type": "City", name: "Brooklyn" },
       availableChannel: {
         "@type": "ServiceChannel",

@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { BIZ } from "@/lib/biz";
 import { FORM_SELECT, HOME_SERVICES } from "@/lib/data";
-import { getPageSeo } from "@/lib/seo";
+import { BUSINESS_ID, getPageSeo } from "@/lib/seo";
 import { track, trackCtaClick } from "@/lib/track";
 
 // Analytics slug for this landing page. Not a /services/:slug route — the slug
@@ -68,9 +68,10 @@ const FAQ_ITEMS = [
   },
 ];
 
-// Page-level structured data. The site-wide Plumber node (@id .../#business)
-// ships in index.html on every route, so nodes here reference it instead of
-// redefining it.
+// Page-level structured data. The site-wide Plumber node is emitted from
+// src/lib/seo.ts into the gp-jsonld @graph on every route (by the prerenderer
+// at build time and by useSeo at runtime), so nodes here reference it by
+// BUSINESS_ID instead of redefining it — or spelling the URL out by hand.
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -81,14 +82,14 @@ const JSON_LD = {
       name: "24 Hour Plumber NYC — Emergency Plumber On Call Now",
       description: META_DESCRIPTION,
       inLanguage: "en-US",
-      about: { "@id": "https://glennph.com/#business" },
+      about: { "@id": BUSINESS_ID },
     },
     {
       "@type": ["Service", "EmergencyService"],
       "@id": `${PAGE_URL}#service`,
       name: "24-Hour Emergency Plumbing",
       serviceType: "Emergency plumber",
-      provider: { "@id": "https://glennph.com/#business" },
+      provider: { "@id": BUSINESS_ID },
       areaServed: BOROUGH_NOTES.map((b) => ({ "@type": "City", name: b.name })),
       availableChannel: {
         "@type": "ServiceChannel",

@@ -16,188 +16,68 @@
       gtag('config', 'G-YYEW9NV35L', { send_page_view: false });
     </script>
 
-    <title>Glenn's Plumbing — Licensed Master Plumber in NYC</title>
+    <!--app-head-->
+    <!-- ===================================================================
+         PER-ROUTE SEO HEAD — GENERATED, DO NOT HAND-EDIT THE OUTPUT.
+         ===================================================================
+         At the end of every build, scripts/prerender.mjs replaces this entire
+         block (markers included) with the head for the route it is writing:
+         <title>, description, robots, canonical, Open Graph, Twitter, the
+         Google Search Console token, and one JSON-LD @graph carrying the
+         sitewide Plumber/LocalBusiness entity plus that page's nodes.
+
+         To change any of it, edit src/lib/seo.ts — the single source of truth
+         shared by the prerenderer, the sitemap generator and the runtime hook
+         (src/lib/useSeo.ts).
+
+         In DEV the same replacement is done per request by the gp-dev-seo-head
+         plugin in vite.config.ts, so `vite dev` serves each route's real head
+         too. What is left below is only the last-resort fallback for a request
+         that matched no route at all; it mirrors TITLE_DEFAULT in lib/seo.ts.
+         =================================================================== -->
+    <title>Glenn's Plumbing | Licensed 24/7 Master Plumber in NYC</title>
     <meta
       name="description"
-      content="Licensed NYC Master Plumber (Lic# 1927). 24/7 emergency plumbing, drain cleaning, water heater & boiler service across Manhattan, Queens, Bronx & Brooklyn. Upfront flat-rate pricing, 12-month guarantee. Call (646) 963-2616."
+      content="Licensed NYC Master Plumber (Lic# 1927). 24/7 emergency plumbing, drain cleaning, water heater and boiler service across Manhattan, Brooklyn, Queens and the Bronx."
     />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!--/app-head-->
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Glenn's Plumbing" />
-    <meta property="og:title" content="Glenn's Plumbing — Licensed Master Plumber in NYC" />
-    <meta
-      property="og:description"
-      content="24/7 licensed NYC master plumber. Drain cleaning, water heaters, boilers & repairs with upfront flat-rate pricing. Serving Manhattan, Queens, Bronx & Brooklyn."
-    />
-    <meta property="og:url" content="https://glennph.com/" />
-    <meta property="og:image" content="https://glennph.com/images/hero-pipe-leak-repair.jpg" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Glenn's Plumbing — Licensed Master Plumber in NYC" />
-    <meta
-      name="twitter:description"
-      content="24/7 licensed NYC master plumber. Upfront flat-rate pricing on drains, water heaters, boilers & repairs. Serving all four boroughs."
-    />
-    <meta name="twitter:image" content="https://glennph.com/images/hero-pipe-leak-repair.jpg" />
-
-    <!-- Structured data: LocalBusiness (Plumber). Site-wide business entity.
-         geo = geocoded 342 W 71st St, New York, NY 10023.
-         aggregateRating intentionally omitted until tied to a verifiable review source. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Plumber",
-        "@id": "https://glennph.com/#business",
-        "name": "Glenn's Plumbing",
-        "legalName": "Glenn's Plumbing Services, Inc.",
-        "url": "https://glennph.com",
-        "telephone": "+16469632616",
-        "email": "info@gpsnyc.org",
-        "image": "https://glennph.com/images/glenns-logo.png",
-        "priceRange": "$$",
-        "founder": {
-          "@type": "Person",
-          "name": "David Glenn",
-          "jobTitle": "Licensed Master Plumber",
-          "identifier": "NYC Master Plumber License #1927"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "342 W 71st St",
-          "addressLocality": "New York",
-          "addressRegion": "NY",
-          "postalCode": "10023",
-          "addressCountry": "US"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "40.7795587",
-          "longitude": "-73.986632"
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Manhattan" },
-          { "@type": "City", "name": "Queens" },
-          { "@type": "City", "name": "Bronx" },
-          { "@type": "City", "name": "Brooklyn" }
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday"
-            ],
-            "opens": "00:00",
-            "closes": "23:59"
-          }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Plumbing & HVAC Services",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Plumbing Repair",
-                "url": "https://glennph.com/services/plumbing-repair"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "350",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Pipe Leak & Sump Pump",
-                "url": "https://glennph.com/services/pipe-leak-sump-pump"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "350",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Drain Cleaning",
-                "url": "https://glennph.com/services/drain-cleaning"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "375",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Water Heater Installation",
-                "url": "https://glennph.com/services/water-heater-installation"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "3000",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Heating & HVAC",
-                "url": "https://glennph.com/services/heating-hvac"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "350",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Boiler Maintenance",
-                "url": "https://glennph.com/services/boiler-maintenance"
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "price": "350",
-                "priceCurrency": "USD"
-              }
-            }
-          ]
-        }
-      }
-    </script>
-
+    <!-- Icons are generated from public/brand/mark-*.svg by
+         scripts/generate-icons.mjs. These tags sit outside the app-head
+         markers deliberately: they are identical on every route, so the
+         prerenderer has no reason to re-emit them per page.
+         /icon.png is the raster Google is most likely to take — 192 = 48x4,
+         matching its multiple-of-48 guidance — and it carries the plain shield
+         rather than the monogram, because Google shrinks it to 16px itself. -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#022845" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- --color-navy in src/index.css. The previous value, #022845, matched no
+         design token anywhere in the app. -->
+    <meta name="theme-color" content="#1e3a5f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
     <link
       href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Scroll-reveal elements start at opacity:0 and are revealed by an
+         IntersectionObserver. Now that every route ships real prerendered HTML,
+         make that content visible when JavaScript is unavailable so a no-JS
+         visitor (or a crawler that renders CSS but not JS) sees the page
+         instead of a blank one. -->
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

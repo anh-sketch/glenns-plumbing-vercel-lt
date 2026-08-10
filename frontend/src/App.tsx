@@ -11,11 +11,30 @@ import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import { trackPageView } from "./lib/analytics";
 import { initAutoClickTracking, trackRoute } from "./lib/track";
+import { useSeo } from "./lib/useSeo";
+
+/**
+ * Keeps <title>, description, canonical, OG/Twitter and JSON-LD in sync on
+ * client-side navigation, reading the same route table (lib/seo.ts) that
+ * scripts/prerender.mjs uses to write each prerendered <head>. Pages therefore
+ * no longer set document.title themselves — one source of truth, no drift.
+ *
+ * Mounted BEFORE <Routes /> so its effect flushes before the active page's
+ * effects and before <RouteChangeTracker />, which means document.title is
+ * already correct when the GA4 page_view fires.
+ *
+ * Renders nothing during prerendering: all of its work happens in an effect,
+ * and effects never run under renderToString().
+ */
+function SeoManager() {
+  useSeo();
+  return null;
+}
 
 /**
  * Fires a GA4 page_view on the initial load and on every client-side route
- * change. Rendered AFTER <Routes /> so the active page's document.title effect
- * has already run by the time this effect reads it — giving accurate
+ * change. Rendered AFTER <Routes /> so the active page's effects have already
+ * run by the time this effect reads document.title — giving accurate
  * page_title reporting per route.
  *
  * Also feeds the first-party pipeline (lib/track.ts → /api/track → Supabase
@@ -39,9 +58,16 @@ function RouteChangeTracker() {
   return null;
 }
 
-export default function App() {
+/**
+ * The routed tree WITHOUT a router around it, so the exact same subtree can be
+ * mounted under BrowserRouter in the browser (App, below) and under
+ * StaticRouter during prerendering (src/entry-server.tsx). Sharing one subtree
+ * is what guarantees the prerendered HTML matches what the client hydrates.
+ */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
+      <SeoManager />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/pricing" element={<Pricing />} />
@@ -54,6 +80,14 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <RouteChangeTracker />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

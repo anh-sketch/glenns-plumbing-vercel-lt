@@ -29,8 +29,9 @@ export function HomeHero() {
               <span className="pulse-dot text-emerald-400 inline-flex">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
               </span>
+              {/* "24/7" is carried by the CTA and the sticky bar — not repeated here. */}
               <span className="text-[13px] font-bold text-white/90">
-                Master plumber on call now · 24/7 emergency line
+                Master plumber on call now
               </span>
             </div>
           </Reveal>
@@ -45,51 +46,49 @@ export function HomeHero() {
 
           <Reveal delay={160}>
             <p className="mt-5 text-[18px] lg:text-[19px] text-white/75 leading-relaxed max-w-xl">
-              You approve a fixed price before we start — no hourly meter, no padded invoices, no
-              surprises. Serving {BIZ.areas.slice(0, 3).join(", ")} &amp; {BIZ.areas[3]}.
+              {/* The flat-rate promise is stated precisely at the price grid and on
+                  every service card, so the hero no longer repeats it. */}
+              No hourly meter, no surprises. Serving {BIZ.areas.slice(0, 3).join(", ")} &amp;{" "}
+              {BIZ.areas[3]}.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
+            {/*
+              Below lg the phone leads: solid white on the dark hero is the
+              highest-contrast element in the first viewport, and the quote
+              drops to a ghost button. At lg+ the order flips back — the desktop
+              header already carries the phone as a blue primary button, so
+              leading with it twice would only cost the form path.
+            */}
             <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
               <a
                 href="#book"
-                className="btn sheen inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-blue text-white font-bold text-[17px] shadow-lift hover:bg-blue-deep"
+                data-track-name="hero_quote"
+                className="btn sheen order-2 lg:order-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl border border-white/25 bg-transparent text-white lg:border-transparent lg:bg-blue lg:shadow-lift font-bold text-[17px] hover:bg-white/10 lg:hover:bg-blue-deep"
               >
                 Get a Free Quote
                 <Icon name="arrow-right" className="w-5 h-5" />
               </a>
               <a
                 href={BIZ.phoneHref}
-                className="btn inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-navy font-bold text-[17px] shadow-soft hover:bg-white/90"
+                data-track-name="hero_call"
+                aria-label={`Call ${BIZ.name} now at ${BIZ.phone} — available 24/7`}
+                className="btn order-1 lg:order-2 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-navy font-bold text-[17px] shadow-lift lg:shadow-soft hover:bg-white/90"
               >
-                <Icon name="phone-call" className="w-5 h-5 text-blue" />
+                <span className="pulse-dot inline-flex text-blue">
+                  <Icon name="phone-call" className="w-5 h-5" />
+                </span>
                 Call 24/7
               </a>
             </div>
           </Reveal>
 
-          <Reveal delay={320}>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] font-semibold text-white/80">
-              <span className="inline-flex items-center gap-2">
-                <Icon name="shield-check" className="w-[18px] h-[18px] text-amber-soft" /> Licensed
-              </span>
-              <span className="w-1 h-1 rounded-full bg-white/30"></span>
-              <span className="inline-flex items-center gap-2">
-                <Icon name="badge-check" className="w-[18px] h-[18px] text-amber-soft" /> Insured
-              </span>
-              <span className="w-1 h-1 rounded-full bg-white/30"></span>
-              <span className="inline-flex items-center gap-2">
-                <Icon name="home" className="w-[18px] h-[18px] text-amber-soft" /> {BIZ.homes} NYC
-                homes
-              </span>
-              <span className="w-1 h-1 rounded-full bg-white/30"></span>
-              <span className="inline-flex items-center gap-2">
-                <Icon name="star" className="w-[18px] h-[18px] text-amber-soft fill-current" />{" "}
-                {BIZ.rating}★
-              </span>
-            </div>
-          </Reveal>
+          {/*
+            The old inline trust row lived here. At 390×844 it fell behind the
+            sticky call bar, so it earned nothing above the fold — those signals
+            now live in one deliberate <TrustStrip/> further down the page.
+          */}
         </div>
       </div>
     </section>

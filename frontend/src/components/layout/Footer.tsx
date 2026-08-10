@@ -113,7 +113,45 @@ export function Footer({ variant }: { variant: FooterVariant }) {
           </div>
         </div>
 
-        <div className="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-white/45">
+        {/* Emergency band. Deliberately full-width rather than a fourth column:
+            these two pages are the ones people land on at 2am, and they were
+            previously reachable only by typing the URL — no page on this site
+            linked to them, so Google discovered them and never crawled them. */}
+        <div className="mt-12 pt-7 border-t border-white/10">
+          <div className="font-display font-bold text-white text-[15px]">
+            Burst pipe at 2am?
+          </div>
+          <div className="mt-3.5 flex flex-col sm:flex-row gap-2.5">
+            <Link
+              to="/24-hour-plumber-nyc"
+              className="group inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-[14px] font-bold text-white hover:border-blue/50 hover:bg-white/10 transition-colors"
+            >
+              <Icon name="clock" className="w-[17px] h-[17px] text-amber-soft shrink-0" />
+              {/* Boroughs are derived from BIZ.areas, never written out by hand — a
+                  hardcoded borough count is exactly what shipped the wrong number
+                  to production and sat on the live homepage. */}
+              24-hour emergency plumber in {BIZ.areas.slice(0, 3).join(", ")} &amp;{" "}
+              {BIZ.areas[3]}
+              <Icon
+                name="arrow-right"
+                className="w-4 h-4 text-white/45 group-hover:text-white transition-colors"
+              />
+            </Link>
+            <Link
+              to="/emergency-plumber-brooklyn"
+              className="group inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-[14px] font-bold text-white hover:border-blue/50 hover:bg-white/10 transition-colors"
+            >
+              <Icon name="map-pin" className="w-[17px] h-[17px] text-amber-soft shrink-0" />
+              Emergency plumber in Brooklyn
+              <Icon
+                name="arrow-right"
+                className="w-4 h-4 text-white/45 group-hover:text-white transition-colors"
+              />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-white/45">
           <div>
             © {year} {BIZ.legalName}. All rights reserved.
           </div>

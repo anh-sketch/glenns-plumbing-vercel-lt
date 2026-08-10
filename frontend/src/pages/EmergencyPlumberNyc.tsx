@@ -12,6 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { BIZ } from "@/lib/biz";
 import { FORM_SELECT, HOME_SERVICES } from "@/lib/data";
+import { getPageSeo } from "@/lib/seo";
 import { track, trackCtaClick } from "@/lib/track";
 
 // Analytics slug for this landing page. Not a /services/:slug route — the slug
@@ -20,10 +21,10 @@ const SLUG = "24-hour-plumber-nyc";
 
 const PAGE_URL = "https://glennph.com/24-hour-plumber-nyc";
 
-const META_DESCRIPTION =
-  `Need a 24 hour plumber in NYC? Licensed Master Plumber (NYC Lic# ${BIZ.licenseNo}) on call now ` +
-  `for burst pipes, sewer backups & no-heat emergencies in Manhattan, Queens, the Bronx & Brooklyn. ` +
-  `Upfront flat-rate pricing, 12-month workmanship guarantee. Call ${BIZ.phone}.`;
+// Pulled from the shared route table (src/lib/seo.ts) rather than re-typed, so
+// the description inside this page's JSON-LD is guaranteed to match the
+// <meta name="description"> that gets prerendered into the head.
+const META_DESCRIPTION = getPageSeo("/24-hour-plumber-nyc").description;
 
 const EMERGENCIES = [
   { icon: "droplets",       title: "Burst & leaking pipes",       desc: "Water where it shouldn't be — behind walls, under floors, through ceilings. We shut it down and repair it on the spot." },
@@ -121,10 +122,8 @@ const JSON_LD = {
 export default function EmergencyPlumberNyc() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "24 Hour Plumber NYC — Emergency Plumber On Call Now | Glenn's Plumbing";
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", META_DESCRIPTION);
+    // Head tags are handled centrally by <SeoManager /> (App.tsx) and written
+    // into the prerendered HTML by scripts/prerender.mjs.
     // trackRoute fires the generic page_view; this adds the service-funnel view
     // with the slug promoted to the service_slug column.
     track("service_page_view", { service_slug: SLUG, name: "24hr_landing" });

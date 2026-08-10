@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Glenn's Plumbing">
+  <!-- Glenn's icon mark: the shield silhouette with a G monogram.
+       This is a reduction, not the logo. The full badge carries GLENN'S,
+       PLUMBING, SERVICES, a wrench-and-fist and a 24/7 panel; none of that
+       survives below roughly 128px, and the icons that shipped before this
+       proved the point - they were the badge flattened onto a dark field with
+       no alpha, unreadable at 32px. The shield outline is what carries the
+       recognition at icon sizes, so the shield is what the icon keeps.
+       Shield geometry is measured from the real artwork's alpha channel
+       (aspect 0.868, dome over the first 10% of height, straight flanks to
+       55%, then a taper to the point), drawn here as genuine paths.
+       The full badge remains the site logo. -->
+  <rect width="512" height="512" fill="#1E3A5F"/>
+  <path
+    fill="#FFFFFF"
+    d="M91.08 104Q256 29.9 420.92 104L420.92 275C420.92 368.1 348.36 422.44 256 446C163.64 422.44 91.08 368.1 91.08 275Z"/>
+  <!-- G on a stroked centreline: a 330-degree arc opening to the right, then
+       the crossbar. Stroking keeps the weight even without hand-fitting an
+       outline, and butt caps give the terminals the flat cut a grotesque G has. -->
+  <path
+    fill="none"
+    stroke="#1E3A5F"
+    stroke-width="32"
+    stroke-linecap="butt"
+    d="M323.55 186.6A78 78 0 1 0 334 225.6L251.32 225.6"/>
+</svg>

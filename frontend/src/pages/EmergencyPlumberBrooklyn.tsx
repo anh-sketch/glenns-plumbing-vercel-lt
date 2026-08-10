@@ -12,6 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { BIZ } from "@/lib/biz";
 import { FORM_SELECT, HOME_SERVICES } from "@/lib/data";
+import { getPageSeo } from "@/lib/seo";
 import { track, trackCtaClick } from "@/lib/track";
 
 // Analytics slug for this borough spoke page (hub: /24-hour-plumber-nyc).
@@ -19,10 +20,10 @@ const SLUG = "emergency-plumber-brooklyn";
 
 const PAGE_URL = "https://glennph.com/emergency-plumber-brooklyn";
 
-const META_DESCRIPTION =
-  `Emergency plumber in Brooklyn — a licensed NYC Master Plumber (Lic# ${BIZ.licenseNo}) answers 24/7 ` +
-  `for burst pipes, sewer backups & no-heat calls in Park Slope, Williamsburg, Bed-Stuy & across Brooklyn. ` +
-  `Upfront flat-rate pricing, 12-month workmanship guarantee. Call ${BIZ.phone}.`;
+// Pulled from the shared route table (src/lib/seo.ts) rather than re-typed, so
+// the description inside this page's JSON-LD is guaranteed to match the
+// <meta name="description"> that gets prerendered into the head.
+const META_DESCRIPTION = getPageSeo("/emergency-plumber-brooklyn").description;
 
 const EMERGENCIES = [
   { icon: "droplets",       title: "Burst & leaking pipes",         desc: "A split supply line in a brownstone soaks two floors fast. We shut the water down and repair it on the spot." },
@@ -115,10 +116,8 @@ const JSON_LD = {
 export default function EmergencyPlumberBrooklyn() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Emergency Plumber Brooklyn — 24/7 Same-Day Service | Glenn's Plumbing";
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", META_DESCRIPTION);
+    // Head tags are handled centrally by <SeoManager /> (App.tsx) and written
+    // into the prerendered HTML by scripts/prerender.mjs.
     track("service_page_view", { service_slug: SLUG, name: "brooklyn_landing" });
   }, []);
 

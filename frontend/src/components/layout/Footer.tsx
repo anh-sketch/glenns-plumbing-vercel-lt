@@ -127,7 +127,11 @@ export function Footer({ variant }: { variant: FooterVariant }) {
               className="group inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-[14px] font-bold text-white hover:border-blue/50 hover:bg-white/10 transition-colors"
             >
               <Icon name="clock" className="w-[17px] h-[17px] text-amber-soft shrink-0" />
-              24-hour emergency plumber, all five boroughs
+              {/* Boroughs are derived from BIZ.areas, never written out by hand — a
+                  hardcoded borough count is exactly what shipped the wrong number
+                  to production and sat on the live homepage. */}
+              24-hour emergency plumber in {BIZ.areas.slice(0, 3).join(", ")} &amp;{" "}
+              {BIZ.areas[3]}
               <Icon
                 name="arrow-right"
                 className="w-4 h-4 text-white/45 group-hover:text-white transition-colors"

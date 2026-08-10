@@ -22,7 +22,11 @@ const ITEMS = [
 
 export function TrustStrip() {
   return (
-    <section className="bg-navy">
+    // id="why" is inherited from the <Why/> section this replaced: Header still
+    // renders three "Why Glenn's" links at #why / /#why, and inbound links may
+    // exist. This strip is what now answers "why trust you", so the anchor
+    // lands on the right content instead of nowhere.
+    <section id="why" className="bg-navy">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-8 lg:py-9">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-6">
           {ITEMS.map((it, i) => (

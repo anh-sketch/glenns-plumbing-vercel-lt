@@ -10,8 +10,9 @@
 -- Two placeholders, filled in the editor only (never saved):
 -- - <GLENNS_SOURCE_CONN>  same Session pooler URI as in 02.
 -- - <CUTOFF_UTC>          copy_started_at from 02's result, e.g.
---                         2026-12-17 15:04:11+00 (a few minutes earlier is
---                         fine: overlap is skipped, never doubled).
+--                         2026-12-17 15:04:11+00 (the script itself reads
+--                         from 10 minutes before it: overlap is skipped,
+--                         never doubled).
 --
 -- Per table:
 -- - leads, lead_events, workers: rows created at/after the cutoff, inserted
@@ -24,7 +25,8 @@
 --   here since the switch.
 -- - agent_memory: rows updated at/after the cutoff, upsert on id (nothing
 --   writes glenns.agent_memory until the growth agent is pointed here).
--- Then the identity sequences move past max(id) again.
+-- Then agent_memory's identity sequence moves forward past max(id) (never
+-- back); analytics_events' sequence is left alone (the live site uses it).
 --
 -- Not copied automatically: an EDIT made in the old /admin after 02 to a lead
 -- or worker that already existed (status, notes, phone...). The result lists
@@ -43,7 +45,10 @@ BEGIN
 END
 $$;
 
-CREATE TEMP TABLE _glenns_cut AS SELECT '<CUTOFF_UTC>'::timestamptz AS cutoff;
+-- 10 minutes of overlap: a row written by a transaction still open when 02
+-- took its snapshot carries a time just before <CUTOFF_UTC>. Overlap rows
+-- are skipped (ids / analytics de-dup), never doubled.
+CREATE TEMP TABLE _glenns_cut AS SELECT '<CUTOFF_UTC>'::timestamptz - interval '10 minutes' AS cutoff;
 
 CREATE TEMP TABLE _glenns_had_dblink AS
   SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'dblink') AS had;
@@ -51,6 +56,8 @@ CREATE TEMP TABLE _glenns_had_dblink AS
 CREATE EXTENSION IF NOT EXISTS dblink WITH SCHEMA extensions;
 
 SELECT extensions.dblink_connect('glenns_src', '<GLENNS_SOURCE_CONN>');
+-- One read-only snapshot of the old project for every read below.
+SELECT extensions.dblink_exec('glenns_src', 'begin isolation level repeatable read read only');
 
 CREATE TEMP TABLE _glenns_delta (tbl text, inserted_or_updated bigint, note text);
 
@@ -158,10 +165,14 @@ WITH ins AS (
 )
 INSERT INTO _glenns_delta SELECT 'agent_memory', count(*), 'upsert on id, updated since cutoff' FROM ins;
 
-SELECT pg_catalog.setval(pg_catalog.pg_get_serial_sequence('glenns.analytics_events', 'id'),
-                         COALESCE((SELECT max(id) FROM glenns.analytics_events), 0) + 1, false);
+-- analytics_events: no sequence change. The site is writing here now, and its
+-- rows above took ids from the sequence itself (resetting it could hand out
+-- an id an uncommitted insert already holds).
+-- agent_memory: rows above kept their old ids; move the sequence FORWARD only.
 SELECT pg_catalog.setval(pg_catalog.pg_get_serial_sequence('glenns.agent_memory', 'id'),
-                         COALESCE((SELECT max(id) FROM glenns.agent_memory), 0) + 1, false);
+         GREATEST((SELECT max(id) FROM glenns.agent_memory),
+                  (SELECT last_value FROM glenns.agent_memory_id_seq)), true)
+WHERE EXISTS (SELECT 1 FROM glenns.agent_memory);
 
 -- Existing leads / workers whose editable fields differ between the two
 -- projects (ids only, no customer data).
@@ -186,6 +197,7 @@ SELECT 'workers', count(*), 'only in old project (deleted here?): ' || coalesce(
 FROM extensions.dblink('glenns_src', 'select id from public.workers') AS s(id uuid)
 WHERE NOT EXISTS (SELECT 1 FROM glenns.workers t WHERE t.id = s.id);
 
+SELECT extensions.dblink_exec('glenns_src', 'commit');
 SELECT extensions.dblink_disconnect('glenns_src');
 
 DO $$

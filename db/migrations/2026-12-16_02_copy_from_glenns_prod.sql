@@ -13,7 +13,8 @@
 --
 -- What it does, in one transaction (all or nothing), then shows the counts:
 -- 1. Refuses to run if any glenns.* table already has rows (no double copy).
--- 2. Installs dblink (only if it was not installed) and opens one connection.
+-- 2. Installs dblink (only if it was not installed) and opens one connection
+--    with one read-only snapshot of the old project.
 -- 3. Copies the 7 tables in FK order, keeping ids (identity ids too).
 -- 4. Moves both identity sequences past the copied max(id).
 -- 5. Closes the connection, drops dblink again if this script installed it.
@@ -50,6 +51,12 @@ CREATE TEMP TABLE _glenns_had_dblink AS
 CREATE EXTENSION IF NOT EXISTS dblink WITH SCHEMA extensions;
 
 SELECT extensions.dblink_connect('glenns_src', '<GLENNS_SOURCE_CONN>');
+
+-- Every read below runs in ONE read-only repeatable-read transaction on the
+-- old project, so all 7 tables and the counts come from the same snapshot
+-- (a lead + its event committed mid-copy are either both in or both out).
+-- now() there is that transaction's start: the cutoff for 03.
+SELECT extensions.dblink_exec('glenns_src', 'begin isolation level repeatable read read only');
 
 CREATE TEMP TABLE _glenns_copy AS
   SELECT started_at FROM extensions.dblink('glenns_src', 'select now()') AS s(started_at timestamptz);
@@ -139,6 +146,7 @@ SELECT src.tbl, src.n AS source_rows, tgt.n AS target_rows, src.n = tgt.n AS mat
        (SELECT started_at FROM _glenns_copy) AS copy_started_at
 FROM src JOIN tgt USING (tbl);
 
+SELECT extensions.dblink_exec('glenns_src', 'commit');
 SELECT extensions.dblink_disconnect('glenns_src');
 
 DO $$

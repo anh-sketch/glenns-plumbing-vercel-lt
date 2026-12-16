@@ -1,5 +1,5 @@
 -- Copy every row of the old Glenn's project (public schema) into schema
--- glenns on the iHousing project. Runbook: docs/RUNBOOK-db-move.md, step 4.
+-- glenns on the iHousing project. Runbook: docs/RUNBOOK-db-move.md, step 5.
 --
 -- Run on the TARGET project (iHousing), in the SQL editor, as the editor's
 -- `postgres`, AFTER 01 and BEFORE the Vercel env switch. It only READS the
@@ -7,9 +7,10 @@
 --
 -- Before running, replace the one placeholder below, <GLENNS_SOURCE_CONN>,
 -- in the editor only (never save it in a file or the repo): the old project's
--- Session pooler URI from Connect, with its database password filled in and
--- ?sslmode=require at the end, e.g.
+-- Session pooler URI = the site's current DATABASE_URL (runbook step 0) with
+-- port 6543 changed to 5432 and sslmode=require added, e.g.
 --   postgresql://postgres.<GLENNS_REF>:<GLENNS_DB_PASSWORD>@<pooler-host>:5432/postgres?sslmode=require
+-- Do NOT reset the old project's database password: the live site uses it.
 --
 -- What it does, in one transaction (all or nothing), then shows the counts:
 -- 1. Refuses to run if any glenns.* table already has rows (no double copy).

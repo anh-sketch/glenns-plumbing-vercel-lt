@@ -5,6 +5,10 @@ import { Pool } from "pg";
 //   (Supavisor, cổng 6543). Pooling thật do Supavisor lo, nên mỗi instance hàm
 //   chỉ cần giữ 1 kết nối (max = 1).
 // - Local / seed-admin: có thể trỏ DATABASE_URL về direct connection (cổng 5432).
+// - The data lives in schema `glenns` on a SHARED Supabase project (the iHousing
+//   project), see docs/RUNBOOK-db-move.md. The URL user is `glenns_app.<ref>` on
+//   the pooler (plain `glenns_app` on a direct connection). That role's
+//   search_path is glenns, so queries here keep unqualified table names.
 const useSsl = process.env.PG_SSL !== "false"; // Supabase yêu cầu SSL; đặt PG_SSL=false cho Postgres local không SSL
 
 export const pool = new Pool({

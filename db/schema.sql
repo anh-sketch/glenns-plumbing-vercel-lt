@@ -1,6 +1,15 @@
 -- Glenn's Plumbing — Postgres Schema (Supabase)
 -- Chạy theo thứ tự: admin_users trước, rồi leads, lead_events, admin_settings
 -- Khớp với backend/src/db.ts (kết nối qua pg Pool tới Supabase Postgres)
+--
+-- Where the data lives (from the Dec 2026 move, docs/RUNBOOK-db-move.md):
+-- schema `glenns` on a SHARED Supabase project (the iHousing project), not
+-- `public` on a project of its own. The backend logs in as role glenns_app
+-- (URL user `glenns_app.<ref>` on the transaction pooler); its search_path is
+-- glenns, so the unqualified names below resolve there. The current DDL of all
+-- 7 tables, roles, RLS and grants is
+-- db/migrations/2026-12-16_01_glenns_schema_on_ihousing.sql; this file is the
+-- original single-project schema, kept for history.
 
 create extension if not exists pgcrypto;
 
